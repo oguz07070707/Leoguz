@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oğuzhan Günbeği | 6. Sınıf Bilişim Teknolojileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Nunito for student-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Nunito', sans-serif;
+        }
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animasyonlar */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Üst Bilgi (Header) -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-2xl shadow-inner border border-white/30 shrink-0">
+                    <i class="fa-solid fa-laptop-code text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">Oğuzhan Günbeği</h1>
+                    <p class="text-blue-100 text-xs sm:text-sm font-medium mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        6. Sınıf Bilişim Teknolojileri ve Yazılım Ders Portalı
+                    </p>
+                </div>
+            </div>
+            
+            <!-- İlerleme Durumu Göstergesi -->
+            <div class="bg-white/15 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 flex items-center gap-3 text-sm">
+                <div>
+                    <div class="text-xs text-blue-100 font-medium">Ünite İlerlemesi</div>
+                    <div class="font-bold" id="progress-text">1 / 5 Konu</div>
+                </div>
+                <div class="w-24 h-2.5 bg-black/20 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 20%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konu Seçme Butonları (Navigasyon Sekmeleri) -->
+        <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 text-slate-700 shadow-sm">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4">
+                <div id="topic-nav" class="flex items-center gap-2 overflow-x-auto py-2.5 no-scrollbar">
+                    <!-- Butonlar JavaScript ile dinamik oluşturulacak -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+        <!-- Dinamik Ders İçeriği Buraya Yüklenecek -->
+        <div id="content-container" class="animate-fade-in">
+            <!-- JS ile doldurulacak -->
+        </div>
+
+        <!-- Önceki / Sonraki Konu Geçiş Butonları -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button id="prev-btn" onclick="changeTopic(-1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-700 bg-white border-2 border-slate-200 hover:border-indigo-500 hover:text-indigo-600 transition-all shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Önceki Konu</span>
+            </button>
+
+            <div class="text-sm font-medium text-slate-500 hidden sm:block" id="footer-topic-indicator">
+                Konu 1 / 5
+            </div>
+
+            <button id="next-btn" onclick="changeTopic(1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg disabled:opacity-40 disabled:pointer-events-none">
+                <span>Sonraki Konu</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <h2 class="text-white font-bold text-lg">Oğuzhan Günbeği</h2>
+                <p class="text-sm text-slate-400 mt-0.5">6. Sınıf Bilişim Teknolojileri ve Yazılım Eğitim Platformu</p>
+            </div>
+            <div class="text-xs text-slate-500">
+                MEB 6. Sınıf Bilişim Teknolojileri Müfredatına Uygun Hazırlanmıştır. &copy; 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- Özel Bildirim Kutusu (Alert yerine) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-info text-cyan-400 text-lg"></i>
+            <span id="toast-msg" class="text-sm font-medium">Bildirim mesajı</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Veri ve Uygulama Mantığı -->
+    <script>
+        // 6. Sınıf Bilişim Teknolojileri Müfredat Verileri (Kapsamlı Ders Notları)
+        const topicsData = [
+            {
+                id: 0,
+                shortTitle: "1. Günlük Yaşamda Bilişim",
+                fullTitle: "Bilişim Teknolojilerinin Günlük Yaşamdaki Önemi ve Ergonomi",
+                icon: "fa-globe",
+                badge: "Ünite 1 • Temel Kavramlar ve Dijital Yaşam",
+                color: "blue",
+                summary: "Bilgi ve iletişim teknolojilerinin (BİT) geçmişten günümüze gelişimini, veri ile bilgi arasındaki farkı, e-Devlet uygulamalarını ve bilgisayar kullanırken sağlığımızı korumak için uymamız gereken ergonomi kurallarını detaylıca inceliyoruz.",
+                sections: [
+                    {
+                        title: "Bilişim Teknolojisi (BT) ve BİT Nedir?",
+                        content: "Bilginin toplanması, işlenmesi, depolanması ve ağlar aracılığıyla bir yerden başka bir yere iletilmesini sağlayan tüm teknolojilere <strong>Bilişim Teknolojileri</strong> denir. Bu teknolojilere iletişim araçlarının (telefon, internet, uydu) eklenmesiyle oluşan geniş kavrama ise <strong>Bilgi ve İletişim Teknolojileri (BİT)</strong> adı verilir. Akıllı tahtalar, bilgisayarlar, tabletler ve genel ağ bu sistemin temel taşlarıdır."
+                    },
+                    {
+                        title: "Veri (Data) ve Bilgi (Information) Farkı",
+                        content: "Günlük hayatta sıkça karıştırılan iki kavramdır. <strong>Veri</strong>, tek başına anlam ifade etmeyen işlenmemiş ham kayıtlardır (Örn: '42', 'Elif', '6-A'). <strong>Bilgi</strong> ise bu ham verilerin düzenlenip anlamlı bir sonuca dönüştürülmüş halidir (Örn: '6-A sınıfından Elif bilişim sınavından 42 puan aldı.'). Bilgisayarlar verileri alır, işler ve bizim için bilgiye dönüştürür."
+                    },
+                    {
+                        title: "E-Devlet ve Dijital Kamu Hizmetleri",
+                        content: "Vatandaşların devlet kurumlarındaki resmi işlemlerini bilgisayar veya cep telefonu üzerinden hızlı, şeffaf ve güvenli biçimde yapabilmesini sağlayan sisteme <strong>e-Devlet (turkiye.gov.tr)</strong> denir. İkametgah belgesi alma, öğrenci belgesi sorgulama, e-Nabız ile hastane randevusu (MHRS) alma ve EBA üzerinden ders çalışma bu hizmetlerin en güzel örnekleridir."
+                    },
+                    {
+                        title: "Bilgisayar Kullanırken Ergonomi ve Sağlık",
+                        content: "Bilgisayar başında uzun süre yanlış pozisyonda oturmak bel, boyun, göz ve bilek rahatsızlıklarına yol açar. Çalışma ortamının insan sağlığına en uygun hale getirilmesine <strong>Ergonomi</strong> denir. Ekranın üst kenarı göz hizamızda olmalı, ekran ile aramızda en az 50-70 cm mesafe bulunmalı, sırtımız dik durmalı ve her 45 dakikada bir 5-10 dakika gözlerimizi dinlendirmeliyiz."
+                    }
+                ],
+                comparisonTable: {
+                    title: "Geleneksel Yaşam ile Bilişim Destekli Yaşam Karşılaştırması",
+                    headers: ["Yaşam Alanı", "Eski (Geleneksel) Yöntem", "Günümüz (Bilişim Teknolojileri ile)"],
+                    rows: [
+                        ["Eğitim", "Sadece basılı ansiklopediler ve kara tahta kullanımı", "EBA, akıllı tahtalar, 3B simülasyonlar ve dijital kütüphaneler"],
+                        ["Sağlık", "Sabah erken saatte hastanede sıra bekleme, kağıt tahlil sonuçları", "MHRS ile online randevu, e-Nabız üzerinden anında tahlil görüntüleme"],
+                        ["Bankacılık", "Fatura ödemek veya para göndermek için banka şubesine gitme", "Mobil bankacılık ile saniyeler içinde 7/24 işlem yapabilme"],
+                        ["Ulaşım", "Kağıt haritalar kullanma ve gişelerden bilet alma", "GPS navigasyon ile canlı trafik takibi, karekodlu dijital biletler"]
+                    ]
+                },
+                concepts: [
+                    { term: "Veri (Data)", desc: "İşlenmemiş ham bilgilerdir. Sayılar, kelimeler veya semboller tek başına veridir." },
+                    { term: "Bilgi (Information)", desc: "Verilerin işlenip, sınıflandırılıp anlamlı hale getirilmiş şeklidir." },
+                    { term: "Ergonomi", desc: "Çalışma araçlarının ve ortamının insan vücuduna en uygun ve sağlıklı biçimde düzenlenmesidir." },
+                    { term: "Bulut Bilişim", desc: "Dosyalarımızı kendi cihazımız yerine internet üzerindeki güvenli sunucularda saklama teknolojisidir." }
+                ],
+                realLifeExample: {
+                    title: "Günlük Hayattan Detaylı Örnek: Akıllı Şehir ve Ulaşım Sistemleri",
+                    text: "Sabah okula giderken bindiğimiz toplu taşıma araçlarında kart okuttuğumuzda sistem bakiyemizi kontrol eder, durağa kaç dakika kaldığını cep telefonumuzdaki uygulamaya gönderir ve trafik yoğunluğuna göre en hızlı rotayı hesaplar. Tüm bu süreç bilişim teknolojilerinin anlık veri işlemesi sayesinde gerçekleşir."
+                },
+                tipBox: {
+                    title: "Bilişim İpucu: 20-20-20 Göz Dinlendirme Kuralı",
+                    text: "Ekran başında ders çalışırken göz yorgunluğunu önlemek için her <strong>20 dakikada bir</strong>, ekran başından kafanı kaldırıp <strong>20 adım (yaklaşık 6 metre)</strong> uzağa en az <strong>20 saniye</strong> boyunca bakmalısın!"
+                },
+                svgIllustration: `
+                    <svg viewBox="0 0 800 360" class="w-full h-auto rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-2">
+                        <!-- Bağlantı Çizgileri -->
+                        <line x1="400" y1="180" x2="180" y2="85" stroke="#93c5fd" stroke-width="4" stroke-dasharray="8,6"/>
+                        <line x1="400" y1="180" x2="620" y2="85" stroke="#93c5fd" stroke-width="4" stroke-dasharray="8,6"/>
+                        <line x1="400" y1="180" x2="180" y2="275" stroke="#93c5fd" stroke-width="4" stroke-dasharray="8,6"/>
+                        <line x1="400" y1="180" x2="620" y2="275" stroke="#93c5fd" stroke-width="4" stroke-dasharray="8,6"/>
+                        
+                        <!-- Merkez Düğüm: Bilişim Teknolojileri -->
+                        <circle cx="400" cy="180" r="76" fill="#2563eb" filter="drop-shadow(0 8px 12px rgba(37,99,235,0.25))"/>
+                        <circle cx="400" cy="180" r="65" fill="none" stroke="#60a5fa" stroke-width="2"/>
+                        <text x="400" y="170" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="800" font-size="16">BİLİŞİM</text>
+                        <text x="400" y="192" text-anchor="middle" fill="#dbeafe" font-family="Nunito, sans-serif" font-weight="700" font-size="14">TEKNOLOJİLERİ</text>
+                        <text x="400" y="210" text-anchor="middle" fill="#93c5fd" font-size="10">Veri → İşlem → Bilgi</text>
+
+                        <!-- Sol Üst: Eğitim -->
+                        <rect x="55" y="30" width="230" height="98" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+                        <circle cx="100" cy="79" r="24" fill="#dbeafe"/>
+                        <text x="100" y="86" text-anchor="middle" font-size="22">🎓</text>
+                        <text x="135" y="70" fill="#1e3a8a" font-weight="800" font-size="15">Eğitim & Araştırma</text>
+                        <text x="135" y="90" fill="#64748b" font-size="12">EBA, Akıllı Tahta,</text>
+                        <text x="135" y="106" fill="#64748b" font-size="12">E-Kitap ve Simülasyonlar</text>
+
+                        <!-- Sağ Üst: Sağlık -->
+                        <rect x="515" y="30" width="230" height="98" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+                        <circle cx="560" cy="79" r="24" fill="#fee2e2"/>
+                        <text x="560" y="86" text-anchor="middle" font-size="22">🏥</text>
+                        <text x="595" y="70" fill="#1e3a8a" font-weight="800" font-size="15">Sağlık Hizmetleri</text>
+                        <text x="595" y="90" fill="#64748b" font-size="12">e-Nabız, MHRS Randevu,</text>
+                        <text x="595" y="106" fill="#64748b" font-size="12">Dijital Röntgen & Tahlil</text>
+
+                        <!-- Sol Alt: Ulaşım -->
+                        <rect x="55" y="225" width="230" height="98" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+                        <circle cx="100" cy="274" r="24" fill="#fef3c7"/>
+                        <text x="100" y="281" text-anchor="middle" font-size="22">🧭</text>
+                        <text x="135" y="265" fill="#1e3a8a" font-weight="800" font-size="15">Akıllı Ulaşım</text>
+                        <text x="135" y="285" fill="#64748b" font-size="12">GPS Navigasyon, HGS,</text>
+                        <text x="135" y="301" fill="#64748b" font-size="12">Online Uçak/Tren Bileti</text>
+
+                        <!-- Sağ Alt: Bankacılık & İletişim -->
+                        <rect x="515" y="225" width="230" height="98" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+                        <circle cx="560" cy="274" r="24" fill="#d1fae5"/>
+                        <text x="560" y="281" text-anchor="middle" font-size="22">🏛️</text>
+                        <text x="595" y="265" fill="#1e3a8a" font-weight="800" font-size="15">e-Devlet & Finans</text>
+                        <text x="595" y="285" fill="#64748b" font-size="12">Hızlı Resmi Belgeler,</text>
+                        <text x="595" y="301" fill="#64748b" font-size="12">Mobil Bankacılık & Fatura</text>
+                    </svg>
+                `
+            },
+            {
+                id: 1,
+                shortTitle: "2. Donanım ve Yazılım",
+                fullTitle: "Bilgisayar Sistemleri: Donanım, Yazılım ve Depolama Birimleri",
+                icon: "fa-microchip",
+                badge: "Ünite 2 • Bilgisayar Sistemleri",
+                color: "indigo",
+                summary: "Bilgisayarı oluşturan elle tutulup gözle görülebilen dahili ve harici donanım parçalarını, giriş-çıkış birimlerini, işletim sistemlerini ve dosya uzantılarını ayrıntılı olarak öğreniyoruz.",
+                sections: [
+                    {
+                        title: "Dahili ve Harici Donanım Birimleri",
+                        content: "Bilgisayarın fiziksel parçaları olan <strong>Donanım (Hardware)</strong> iki gruba ayrılır: <strong>1. Dahili (İç) Donanım:</strong> Kasanın içinde bulunan ve bilgisayarı çalıştıran temel parçalardır (Anakart, İşlemci, RAM, Ekran Kartı, Güç Kaynağı, Sabit Disk). <strong>2. Harici (Dış) Donanım:</strong> Kasaya kablo veya kablosuz olarak dışarıdan bağlanan parçalardır (Monitör, Klavye, Fare, Yazıcı, Hoparlör)."
+                    },
+                    {
+                        title: "Giriş, Çıkış ve Depolama Birimleri",
+                        content: "<strong>Giriş Birimleri</strong> dış dünyadan bilgisayara veri aktarır (Klavye, Fare, Mikrofon, Tarayıcı, Oyun Kolu). <strong>Çıkış Birimleri</strong> işlenen veriyi kullanıcıya sunar (Monitör, Yazıcı, Hoparlör, Projeksiyon). <em>Not:</em> Dokunmatik ekran ve akıllı tahtalar hem giriş hem çıkış birimidir. <strong>Depolama Birimleri</strong> ise verileri kalıcı saklar (SSD, Sabit Disk, USB Bellek)."
+                    },
+                    {
+                        title: "Sistem Yazılımları ve Uygulama Yazılımları",
+                        content: "<strong>Sistem Yazılımları (İşletim Sistemleri):</strong> Bilgisayar açıldığında ilk çalışan ve tüm donanımı yöneten ana yazılımlardır. Bilgisayarlarda <em>Windows, Linux, Pardus (Yerli ve Milli), macOS</em>; telefonlarda ise <em>Android ve iOS</em> kullanılır. <strong>Uygulama Yazılımları:</strong> Belirli bir işi yapmak için sonradan kurulan programlardır (Scratch, Word, Hesap Makinesi, Oyunlar)."
+                    },
+                    {
+                        title: "Dosya Uzantıları ve Kapasite Birimleri",
+                        content: "Bilgisayardaki her dosyanın türünü belirten bir uzantısı vardır: Metin dosyaları (<strong>.docx, .txt</strong>), Resimler (<strong>.jpg, .png</strong>), Sesler (<strong>.mp3</strong>), Videolar (<strong>.mp4</strong>) ve Uygulamalar (<strong>.exe</strong>). Bilgisayarda en küçük veri birimi <strong>Bit</strong> (0 ve 1), 8 Bit ise <strong>1 Byte</strong> eder. Sıralama: Byte &lt; KB &lt; MB &lt; GB &lt; TB şeklindedir."
+                    }
+                ],
+                comparisonTable: {
+                    title: "Donanım ve Yazılım Karşılaştırma Tablosu",
+                    headers: ["Özellik", "Donanım (Hardware)", "Yazılım (Software)"],
+                    rows: [
+                        ["Fiziksel Yapı", "Elle tutulabilir, gözle görülebilir fiziksel parçalardır.", "Elle tutulamaz, dijital kod ve komutlardan oluşur."],
+                        ["Görev", "Bilgisayarın fiziksel işlemlerini ve veri aktarımını yapar.", "Donanım parçalarına ne zaman ne yapacağını söyler."],
+                        ["Örnekler", "Anakart, İşlemci, Klavye, Monitör, Yazıcı, RAM", "Pardus, Windows, Scratch, Google Chrome, Word"],
+                        ["Zarar Görme", "Kırılabilir, yanabilir, fiziksel olarak eskiyebilir.", "Virüs bulaşabilir veya kodları bozulabilir; kırılmaz."]
+                    ]
+                },
+                concepts: [
+                    { term: "Anakart (Mainboard)", desc: "Tüm donanım parçalarının üzerine takıldığı ve iletişim kurduğu ana devredir." },
+                    { term: "İşlemci (CPU)", desc: "Bilgisayarın beynidir. Tüm hesaplama ve mantıksal işlemleri çok yüksek hızda yapar." },
+                    { term: "RAM vs ROM", desc: "RAM geçici bellektir (elektrik gidince silinir). ROM ise sadece okunabilir kalıcı bellektir." },
+                    { term: "Pardus", desc: "TÜBİTAK tarafından geliştirilen, ücretsiz ve açık kaynak kodlu yerli işletim sistemimizdir." }
+                ],
+                realLifeExample: {
+                    title: "Günlük Hayattan Benzetme: Bir Orkestra ve Nota Defteri",
+                    text: "Bir müzik orkestrasındaki kemanlar, piyanolar ve davullar <strong>Donanım</strong>dır. Müzisyenlerin çaldığı notalar ve şefin yönetim kuralları ise <strong>Yazılım</strong>dır. En kaliteli enstrümanlara (donanıma) sahip olsanız bile notalar (yazılım) olmadan müzik ortaya çıkmaz."
+                },
+                tipBox: {
+                    title: "Bilişim İpucu: HDD mi Yoksa SSD mi Daha Hızlıdır?",
+                    text: "Eski tip mekanik sabit diskler (HDD) içinde dönen plakalar bulunduğu için daha yavaştır ve darbelere hassastır. Yeni nesil <strong>SSD (Katı Hal Sürücüsü)</strong> diskler ise tıpkı USB bellek gibi elektronik çipler kullanır; bilgisayarın 5-10 saniyede açılmasını sağlar!"
+                },
+                svgIllustration: `
+                    <svg viewBox="0 0 800 360" class="w-full h-auto rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 p-2">
+                        <!-- Sol Kutu: Giriş Birimleri -->
+                        <rect x="30" y="40" width="205" height="275" rx="18" fill="#ffffff" stroke="#818cf8" stroke-width="2.5"/>
+                        <rect x="30" y="40" width="205" height="44" rx="16" fill="#4f46e5"/>
+                        <text x="132" y="67" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">GİRİŞ BİRİMLERİ</text>
+                        
+                        <text x="132" y="118" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">⌨️ Klavye (Yazı/Komut)</text>
+                        <text x="132" y="152" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🖱️ Fare (İşaretçi)</text>
+                        <text x="132" y="186" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🎤 Mikrofon (Ses)</text>
+                        <text x="132" y="220" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">📷 Kamera & Tarayıcı</text>
+                        <text x="132" y="254" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🎮 Oyun Kolu (Joystick)</text>
+                        <text x="132" y="292" text-anchor="middle" fill="#4f46e5" font-weight="700" font-size="11.5">Dışarıdan Bilgisayara Veri</text>
+
+                        <!-- Ok 1: Giriş -> İşlem -->
+                        <path d="M 242 178 L 288 178" stroke="#4f46e5" stroke-width="4"/>
+                        <polygon points="294,178 282,170 282,186" fill="#4f46e5"/>
+
+                        <!-- Orta Kutu: Sistem Birimi (Kasa / İşlemci) -->
+                        <rect x="298" y="25" width="204" height="310" rx="20" fill="#1e1b4b" filter="drop-shadow(0 10px 15px rgba(30,27,75,0.2))"/>
+                        <text x="400" y="58" text-anchor="middle" fill="#a5b4fc" font-weight="800" font-size="14">DAHİLİ DONANIMLAR</text>
+                        
+                        <rect x="320" y="75" width="160" height="54" rx="10" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="400" y="99" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13.5">🧠 İşlemci (CPU)</text>
+                        <text x="400" y="117" text-anchor="middle" fill="#c7d2fe" font-size="11">Bilgisayarın Beyni</text>
+
+                        <rect x="320" y="139" width="160" height="54" rx="10" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="400" y="163" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13.5">⚡ RAM Bellek</text>
+                        <text x="400" y="181" text-anchor="middle" fill="#c7d2fe" font-size="11">Geçici Hızlı Hafıza</text>
+
+                        <rect x="320" y="203" width="160" height="54" rx="10" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="400" y="227" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13.5">💾 SSD / Sabit Disk</text>
+                        <text x="400" y="245" text-anchor="middle" fill="#c7d2fe" font-size="11">Kalıcı Veri Depolama</text>
+
+                        <rect x="320" y="267" width="160" height="50" rx="10" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="400" y="290" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13.5">🔌 Anakart</text>
+                        <text x="400" y="307" text-anchor="middle" fill="#c7d2fe" font-size="11">Parçaları Birleştiren Devre</text>
+
+                        <!-- Ok 2: İşlem -> Çıkış -->
+                        <path d="M 508 178 L 554 178" stroke="#0d9488" stroke-width="4"/>
+                        <polygon points="560,178 548,170 548,186" fill="#0d9488"/>
+
+                        <!-- Sağ Kutu: Çıkış Birimleri -->
+                        <rect x="565" y="40" width="205" height="275" rx="18" fill="#ffffff" stroke="#2dd4bf" stroke-width="2.5"/>
+                        <rect x="565" y="40" width="205" height="44" rx="16" fill="#0d9488"/>
+                        <text x="667" y="67" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">ÇIKIŞ BİRİMLERİ</text>
+
+                        <text x="667" y="118" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🖥️ Monitör (Görüntü)</text>
+                        <text x="667" y="152" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🖨️ Yazıcı (Kağıt Çıktı)</text>
+                        <text x="667" y="186" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">🔊 Hoparlör & Kulaklık</text>
+                        <text x="667" y="220" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">📽️ Projeksiyon Cihazı</text>
+                        <text x="667" y="254" text-anchor="middle" fill="#334155" font-weight="600" font-size="13.5">📱 Dokunmatik Ekran*</text>
+                        <text x="667" y="292" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="11.5">Bilgisayardan Kullanıcıya Bilgi</text>
+                    </svg>
+                `
+            },
+            {
+                id: 2,
+                shortTitle: "3. Etik ve Siber Güvenlik",
+                fullTitle: "Dijital Vatandaşlık, Bilişim Etiği ve Siber Güvenlik",
+                icon: "fa-shield-halved",
+                badge: "Ünite 3 • Etik ve Güvenlik",
+                color: "emerald",
+                summary: "İnternet dünyasında haklarımızı ve sorumluluklarımızı bilmeyi, dijital ayak izimizi yönetmeyi, telif haklarına saygı duymayı, zararlı yazılımlardan korunmayı ve güçlü şifreler oluşturmayı öğreniyoruz.",
+                sections: [
+                    {
+                        title: "Dijital Vatandaşlık ve Bilişim Etiği",
+                        content: "Teknolojiyi doğru, güvenli ve ahlaki kurallara uygun kullanan kişilere <strong>Dijital Vatandaş</strong> denir. İnternet ortamında başkalarının haklarına saygı göstermek, kaba dil kullanmamak, yalan haber yaymamak ve başkalarının kişisel fotoğraflarını izinsiz paylaşmamak temel <strong>Bilişim Etiği</strong> kurallarıdır."
+                    },
+                    {
+                        title: "Telif Hakkı ve Lisans Türleri",
+                        content: "Bir kişinin ürettiği kitap, müzik, fotoğraf, resim veya bilgisayar yazılımı üzerindeki yasal haklarına <strong>Telif Hakkı</strong> denir. İnternette bulduğumuz her görsel veya müzik ücretsiz değildir. Yazılımlar kullanım haklarına göre <em>Lisanslı (Ücretli)</em>, <em>Ücretsiz (Freeware)</em>, <em>Deneme Sürümü (Demo)</em> ve <em>Açık Kaynak Kodlu</em> olarak ayrılır."
+                    },
+                    {
+                        title: "Zararlı Yazılımlar ve Siber Tehditler",
+                        content: "Bilgisayarımıza izinsiz girerek dosyalarımıza zarar veren veya şifrelerimizi çalan programlara <strong>Zararlı Yazılım (Malware)</strong> denir. Başlıca türleri: Dosyaları bozan <em>Virüsler</em>, kendini yararlı bir oyun/program gibi gizleyen <em>Truva Atı (Trojan)</em>, reklam gösteren <em>Adware</em> ve gizlice bilgi toplayan <em>Casus Yazılımlar (Spyware)</em>dır."
+                    },
+                    {
+                        title: "Güçlü Parola ve İki Aşamalı Doğrulama",
+                        content: "Hesaplarımızı korumak için doğum tarihi, ardışık sayılar (123456) veya kendi adımızı içeren zayıf şifreler yerine; <strong>en az 8-10 karakterli, büyük harf, küçük harf, rakam ve özel simge (!, ?, *, #)</strong> içeren parolalar belirlemeliyiz. Ayrıca mümkün olan her hesapta <em>İki Aşamalı Doğrulama (2FA)</em> açılmalıdır."
+                    }
+                ],
+                comparisonTable: {
+                    title: "Zayıf Parola ve Güçlü Parola Karşılaştırması",
+                    headers: ["Kriter", "Zayıf Parola (Kullanılmamalı)", "Güçlü Parola (Önerilen)"],
+                    rows: [
+                        ["Örnek", "12345678, ahmet2014, galatasaray", "Kedi*2026!Tr, Mavi#Bulut94?"],
+                        ["Uzunluk", "6 karakterden kısa, kolay tahmin edilebilir.", "En az 8-12 karakter uzunluğunda."],
+                        ["Karakter Çeşidi", "Sadece küçük harflerden veya sadece rakamlardan oluşur.", "Büyük harf + Küçük harf + Rakam + Özel Sembol içerir."],
+                        ["Kişisel Bilgi", "Ad, soyad, okul numarası veya doğum tarihi içerir.", "Kişisel bilgilerle ilgisiz, özgün bir cümleden türetilir."]
+                    ]
+                },
+                concepts: [
+                    { term: "Dijital Ayak İzi", desc: "İnternette yaptığımız aramalar, beğeniler, yorumlar ve ziyaretlerin bıraktığı kalıcı izlerdir." },
+                    { term: "Oltalama (Phishing)", desc: "Sahte e-posta, SMS veya web siteleriyle kullanıcıların şifre ve kart bilgilerini çalma tuzaklarıdır." },
+                    { term: "Siber Zorbalık", desc: "Dijital araçlar kullanılarak bir kişiye kasıtlı zarar verme, alay etme veya tehdit etme davranışıdır." },
+                    { term: "Antivirüs Programı", desc: "Zararlı yazılımları tespit eden, engelleyen ve temizleyen güvenlik yazılımıdır." }
+                ],
+                realLifeExample: {
+                    title: "Günlük Hayattan Uyarı: Sahte Çekiliş ve Oyun Eşyası Mesajları",
+                    text: "Sosyal medyada veya oyun sohbetlerinde 'Tebrikler! Akıllı telefon kazandınız, kargo için şu linke tıklayın' ya da 'Ücretsiz oyun parası için kullanıcı adı ve şifreni gir' şeklindeki tuzaklar birer <strong>Oltalama (Phishing)</strong> saldırısıdır. Resmi olmayan hiçbir bağlantıya şifremizi girmemeliyiz."
+                },
+                tipBox: {
+                    title: "Bilişim İpucu: Akılda Kalıcı Güçlü Şifre Nasıl Oluşturulur?",
+                    text: "Sevdiğin bir cümlenin baş harflerini kullanabilirsin! Örneğin: <em>'Ben 6. sınıfa 2026 yılında gidiyorum!'</em> cümlesinden <strong>B6.s2026yg!</strong> şifresini türetebilirsin. Hem senin için hatırlaması kolaydır hem de kırılması imkansıza yakındır."
+                },
+                svgIllustration: `
+                    <svg viewBox="0 0 800 360" class="w-full h-auto rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-2">
+                        <!-- Merkez Kalkan -->
+                        <path d="M 400 45 L 500 88 L 500 185 C 500 255 400 312 400 312 C 400 312 300 255 300 185 L 300 88 Z" fill="#10b981" filter="drop-shadow(0 10px 15px rgba(16,185,129,0.25))"/>
+                        <path d="M 400 64 L 482 100 L 482 182 C 482 240 400 290 400 290 C 400 290 318 240 318 182 L 318 100 Z" fill="#059669"/>
+                        
+                        <!-- Kilit İkonu -->
+                        <rect x="372" y="160" width="56" height="48" rx="8" fill="#ffffff"/>
+                        <path d="M 382 160 L 382 142 C 382 128 418 128 418 142 L 418 160" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="400" cy="180" r="5" fill="#059669"/>
+                        <line x1="400" y1="184" x2="400" y2="195" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+                        <text x="400" y="242" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13.5">SİBER GÜVENLİK</text>
+                        <text x="400" y="258" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Bilinçli Dijital Vatandaş</text>
+
+                        <!-- Sol Üst Kart -->
+                        <rect x="35" y="45" width="235" height="105" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+                        <text x="55" y="76" fill="#065f46" font-weight="800" font-size="15">🔑 Güçlü Parola & 2FA</text>
+                        <text x="55" y="100" fill="#475569" font-size="12">Örnek: <tspan font-weight="700" fill="#059669">B6.s2026yg!</tspan></text>
+                        <text x="55" y="120" fill="#64748b" font-size="11.5">Büyük/küçük harf, rakam ve sembol</text>
+                        <text x="55" y="136" fill="#64748b" font-size="11.5">+ İki Aşamalı Doğrulama</text>
+
+                        <!-- Sol Alt Kart -->
+                        <rect x="35" y="190" width="235" height="105" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+                        <text x="55" y="221" fill="#065f46" font-weight="800" font-size="15">👣 Dijital Ayak İzi</text>
+                        <text x="55" y="245" fill="#475569" font-size="12">Paylaştığın her fotoğraf, arama ve</text>
+                        <text x="55" y="263" fill="#475569" font-size="12">yorum internette kalıcı bir iz bırakır.</text>
+                        <text x="55" y="281" fill="#059669" font-weight="600" font-size="11">Paylaşmadan önce mutlaka düşün!</text>
+
+                        <!-- Sağ Üst Kart -->
+                        <rect x="530" y="45" width="235" height="105" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+                        <text x="550" y="76" fill="#065f46" font-weight="800" font-size="15">©️ Telif Hakkı & Etik</text>
+                        <text x="550" y="100" fill="#475569" font-size="12">Emeğe saygı duy! Başkalarının</text>
+                        <text x="550" y="118" fill="#475569" font-size="12">eserlerini izinsiz kopyalama.</text>
+                        <text x="550" y="136" fill="#059669" font-weight="600" font-size="11">Kaynak göstermeyi unutma.</text>
+
+                        <!-- Sağ Alt Kart -->
+                        <rect x="530" y="190" width="235" height="105" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+                        <text x="550" y="221" fill="#065f46" font-weight="800" font-size="15">🛡️ Zorbalık & Oltalama</text>
+                        <text x="550" y="245" fill="#475569" font-size="12">Şüpheli linklere tıklama! Siber</text>
+                        <text x="550" y="263" fill="#475569" font-size="12">zorbalıkla karşılaşırsan hemen</text>
+                        <text x="550" y="281" fill="#059669" font-weight="600" font-size="11">ailene ve öğretmenine bildir.</text>
+                    </svg>
+                `
+            },
+            {
+                id: 3,
+                shortTitle: "4. Problem Çözme ve Algoritma",
+                fullTitle: "Bilgi İşlemsel Düşünme, Problem Çözme ve Algoritmalar",
+                icon: "fa-diagram-project",
+                badge: "Ünite 4 • Problem Çözme ve Algoritma",
+                color: "amber",
+                summary: "Karmaşık problemleri küçük parçalara ayırarak çözmeyi, algoritma kurma mantığını, sabit ve değişken kavramlarını ve akış şeması sembollerinin kullanımını detaylıca öğreniyoruz.",
+                sections: [
+                    {
+                        title: "Problem Çözme Adımları",
+                        content: "Günlük hayatta veya bilgisayarda bir problemi çözerken şu 4 adımı izleriz: <strong>1. Problemi Anlama:</strong> Bizden ne istendiğini ve elimizdeki verileri belirleme. <strong>2. Plan Yapma:</strong> Çözüm yollarını araştırıp en etkili adımları sıralama. <strong>3. Planı Uygulama:</strong> Belirlenen adımları (algoritmayı) hayata geçirme. <strong>4. Çözümü Değerlendirme:</strong> Sonucun doğru olup olmadığını kontrol etme ve varsa hataları düzeltme."
+                    },
+                    {
+                        title: "Algoritma Nedir ve Özellikleri Nelerdir?",
+                        content: "Bir problemi çözmek veya belirli bir amaca ulaşmak için tasarlanan, <strong>başlangıcı ve sonu belli olan adım adım işlem basamaklarına Algoritma</strong> denir. İyi bir algoritmada her adım açık ve net olmalı, gereksiz tekrarlar bulunmamalı, mutlaka <strong>'Başla'</strong> ile başlayıp <strong>'Bitir'</strong> ile sonlanmalıdır."
+                    },
+                    {
+                        title: "Sabit (Constant) ve Değişken (Variable)",
+                        content: "Programlama yaparken bilgileri hafızada tutmak için kutular oluştururuz. Program boyunca değeri <strong>hiç değişmeyen</strong> verilere <strong>Sabit</strong> denir (Örn: Pi sayısı = 3.14, bir gündeki saat sayısı = 24). Program çalışırken değeri <strong>sürekli değişebilen</strong> verilere ise <strong>Değişken</strong> denir (Örn: Oyundaki puan, kalan süre, hava sıcaklığı)."
+                    },
+                    {
+                        title: "Akış Şeması (Flowchart) Nedir?",
+                        content: "Yazılı olarak hazırlanan algoritmaların standart geometrik şekiller ve yön okları kullanılarak görselleştirilmiş haline <strong>Akış Şeması</strong> denir. Akış şemaları, algoritmanın mantığını tek bakışta anlamamızı ve hataları kolayca fark etmemizi sağlar."
+                    }
+                ],
+                comparisonTable: {
+                    title: "Akış Şeması Sembolleri ve Görevleri Tablosu",
+                    headers: ["Sembol Şekli", "Geometrik Adı", "Akış Şemasındaki Görevi"],
+                    rows: [
+                        ["Elips (Oval)", "Başla / Bitir Sembolü", "Algoritmanın başlangıcını ve bitişini gösterir."],
+                        ["Paralelkenar", "Veri Girişi Sembolü", "Kullanıcıdan klavye vb. ile bilgi/sayı alınacağını gösterir."],
+                        ["Dikdörtgen", "İşlem / Hesaplama Sembolü", "Matematiksel hesaplama (toplama, çarpma vb.) ve atama işlemlerini yapar."],
+                        ["Eşkenar Dörtgen", "Karar / Koşul Sembolü", "Bir soruya göre (Evet / Hayır) akışın hangi yöne gideceğine karar verir."],
+                        ["Dalgalı Dikdörtgen", "Çıktı / Yazdırma Sembolü", "Hesaplanan sonucun ekrana veya yazıcıya aktarılacağını gösterir."]
+                    ]
+                },
+                concepts: [
+                    { term: "Ayrıştırma", desc: "Büyük ve karmaşık bir problemi daha kolay çözülebilecek küçük alt parçalara bölme işlemidir." },
+                    { term: "Örüntü Tanıma", desc: "Problemler arasındaki benzerlikleri ve tekrar eden kuralları fark etme becerisidir." },
+                    { term: "Hata Ayıklama (Debug)", desc: "Algoritma veya kod içerisindeki mantık ya da yazım hatalarını bulup düzeltme sürecidir." },
+                    { term: "Koşul (Şart)", desc: "Belirli bir durumun doğru ya da yanlış olmasına göre farklı işlemler yapılmasını sağlar." }
+                ],
+                realLifeExample: {
+                    title: "Günlük Hayattan Detaylı Örnek: İki Sayının Ortalamasını Bulan Algoritma",
+                    text: "<strong>1. Adım:</strong> Başla • <strong>2. Adım:</strong> 1. sınav notunu gir (S1) • <strong>3. Adım:</strong> 2. sınav notunu gir (S2) • <strong>4. Adım:</strong> Ortalama = (S1 + S2) / 2 işlemini hesapla • <strong>5. Adım:</strong> Eğer Ortalama >= 50 ise ekrana 'Başarılı' yaz, değilse 'Daha Çok Çalışmalısın' yaz • <strong>6. Adım:</strong> Bitir."
+                },
+                tipBox: {
+                    title: "Bilişim İpucu: Algoritmada Sıralama Hayati Önem Taşır!",
+                    text: "Sabah okula hazırlanırken önce ayakkabımızı giyip sonra çorabımızı giymeye çalışırsak hata yaparız! Bilgisayarlar da algoritmadaki adımları sırasıyla uygular. Bu yüzden işlem basamaklarının mantıklı sırası çok önemlidir."
+                },
+                svgIllustration: `
+                    <svg viewBox="0 0 800 365" class="w-full h-auto rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 p-2">
+                        <!-- Sol Taraf: Akış Şeması Örneği -->
+                        <text x="220" y="30" text-anchor="middle" fill="#92400e" font-weight="800" font-size="14.5">ÖRNEK AKIŞ ŞEMASI: DERS NOTU KONTROLÜ</text>
+                        
+                        <!-- Başla (Elips) -->
+                        <ellipse cx="220" cy="62" rx="68" ry="20" fill="#10b981"/>
+                        <text x="220" y="67" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">BAŞLA</text>
+                        <line x1="220" y1="82" x2="220" y2="105" stroke="#64748b" stroke-width="2.5"/>
+                        <polygon points="220,109 215,101 225,101" fill="#64748b"/>
+
+                        <!-- Giriş (Paralelkenar) -->
+                        <polygon points="150,109 310,109 290,145 130,145" fill="#3b82f6"/>
+                        <text x="220" y="131" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12">Notu Gir (N)</text>
+                        <line x1="220" y1="145" x2="220" y2="168" stroke="#64748b" stroke-width="2.5"/>
+                        <polygon points="220,172 215,164 225,164" fill="#64748b"/>
+
+                        <!-- Karar (Eşkenar Dörtgen) -->
+                        <polygon points="220,172 298,214 220,256 142,214" fill="#f59e0b"/>
+                        <text x="220" y="218" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">N >= 50 mi?</text>
+
+                        <!-- Evet Kolu -->
+                        <line x1="298" y1="214" x2="352" y2="214" stroke="#10b981" stroke-width="2.5"/>
+                        <text x="323" y="206" text-anchor="middle" fill="#059669" font-weight="800" font-size="11">EVET</text>
+                        <rect x="352" y="196" width="95" height="36" rx="6" fill="#059669"/>
+                        <text x="399" y="218" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12">"GEÇTİ"</text>
+
+                        <!-- Hayır Kolu -->
+                        <line x1="142" y1="214" x2="92" y2="214" stroke="#ef4444" stroke-width="2.5"/>
+                        <text x="117" y="206" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="11">HAYIR</text>
+                        <rect x="10" y="196" width="82" height="36" rx="6" fill="#dc2626"/>
+                        <text x="51" y="218" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12">"KALDI"</text>
+
+                        <!-- Bitir (Elips) -->
+                        <line x1="220" y1="256" x2="220" y2="294" stroke="#64748b" stroke-width="2.5"/>
+                        <polygon points="220,298 215,290 225,290" fill="#64748b"/>
+                        <ellipse cx="220" cy="318" rx="68" ry="20" fill="#ef4444"/>
+                        <text x="220" y="323" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">BİTİR</text>
+
+                        <!-- Sağ Taraf: Şekil Sözlüğü -->
+                        <rect x="470" y="40" width="305" height="295" rx="16" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+                        <text x="622" y="70" text-anchor="middle" fill="#92400e" font-weight="800" font-size="14">AKIŞ ŞEMASI ŞEKİL SÖZLÜĞÜ</text>
+
+                        <ellipse cx="520" cy="110" rx="30" ry="12" fill="#10b981"/>
+                        <text x="565" y="114" fill="#334155" font-weight="700" font-size="12">Elips: Başla ve Bitir</text>
+
+                        <polygon points="497,145 550,145 540,170 487,170" fill="#3b82f6"/>
+                        <text x="565" y="162" fill="#334155" font-weight="700" font-size="12">Paralelkenar: Veri Girişi</text>
+
+                        <rect x="490" y="192" width="58" height="26" rx="4" fill="#8b5cf6"/>
+                        <text x="565" y="209" fill="#334155" font-weight="700" font-size="12">Dikdörtgen: İşlem / Hesap</text>
+
+                        <polygon points="519,235 549,254 519,273 489,254" fill="#f59e0b"/>
+                        <text x="565" y="258" fill="#334155" font-weight="700" font-size="12">Eşkenar Dörtgen: Karar</text>
+
+                        <line x1="492" y1="300" x2="546" y2="300" stroke="#64748b" stroke-width="3"/>
+                        <polygon points="550,300 540,295 540,305" fill="#64748b"/>
+                        <text x="565" y="304" fill="#334155" font-weight="700" font-size="12">Akış Okları: Yön Belirtir</text>
+                    </svg>
+                `
+            },
+            {
+                id: 4,
+                shortTitle: "5. Programlama (Scratch)",
+                fullTitle: "Programlama Mantığı ve Blok Tabanlı Kodlama (Scratch)",
+                icon: "fa-puzzle-piece",
+                badge: "Ünite 5 • Kodlama Dünyası",
+                color: "purple",
+                summary: "Karmaşık İngilizce kod satırları yazmadan, renkli kod bloklarını yapboz parçaları gibi birleştirerek kendi oyunlarımızı, hikayelerimizi ve etkileşimli animasyonlarımızı tasarladığımız Scratch platformunu derinlemesine öğreniyoruz.",
+                sections: [
+                    {
+                        title: "Blok Tabanlı Kodlama ve Scratch Nedir?",
+                        content: "<strong>Scratch</strong>, MIT (Massachusetts Teknoloji Enstitüsü) tarafından geliştirilen ücretsiz, görsel ve blok tabanlı bir programlama dilidir. Yazım hatası (noktalı virgül veya parantez unutma) derdi olmadan, sadece birbirine uyumlu renkli blokları sürükleyip birleştirerek programlama mantığını ve algoritmik düşünmeyi öğrenmemizi sağlar."
+                    },
+                    {
+                        title: "Scratch Arayüzü: Sahne, Kukla ve Kostümler",
+                        content: "Scratch ekranında oyunumuzun oynandığı dikdörtgen alana <strong>Sahne (Stage)</strong>, sahnenin arka plan resimlerine <strong>Dekor</strong>, sahne üzerinde hareket eden ve kod yazdığımız karakterlere ise <strong>Kukla (Sprite)</strong> denir. Bir kuklanın yürüme veya kanat çırpma efekti verebilmesi için sahip olduğu farklı görünümlere <strong>Kostüm (Kılık)</strong> adı verilir."
+                    },
+                    {
+                        title: "Koordinat Sistemi ve Yön Kavramı",
+                        content: "Scratch sahnesi 480 birim genişliğinde ve 360 birim yüksekliğinde bir koordinat düzlemidir. Sahnenin tam ortası <strong>(X: 0, Y: 0)</strong> noktasıdır. Kuklayı sağa götürmek için <strong>+X</strong>, sola götürmek için <strong>-X</strong>; yukarı çıkarmak için <strong>+Y</strong>, aşağı indirmek için <strong>-Y</strong> değerleri kullanılır. Yön açılarında ise 90° sağ, -90° sol, 0° yukarı ve 180° aşağı yönünü ifade eder."
+                    },
+                    {
+                        title: "Döngüler ve Koşul Blokları",
+                        content: "Bir kod bloğunu defalarca alt alta yazmak yerine <strong>'10 defa tekrarla'</strong> veya <strong>'Sürekli tekrarla'</strong> döngü bloklarını kullanırız. Oyunlarda puan kazanma veya engele çarpma gibi durumları kontrol etmek için ise <strong>'Eğer ... ise'</strong> ve <strong>'Eğer ... ise / değilse'</strong> koşul bloklarından yararlanırız."
+                    }
+                ],
+                comparisonTable: {
+                    title: "Scratch Kod Blok Kategorileri ve Renkleri Tablosu",
+                    headers: ["Kategori Adı", "Blok Rengi", "Temel Görevi ve Örnek Bloklar"],
+                    rows: [
+                        ["Hareket", "Mavi", "Kuklayı yürütür, döndürür ve konumunu değiştirir (10 adım git, X:0 Y:0 konumuna git)."],
+                        ["Görünüm", "Mor", "Konuşma balonu çıkarır, kılık/dekor değiştirir ve boyutu ayarlar ('Merhaba!' de, Sonraki kostüm)."],
+                        ["Ses", "Pembe / Eflatun", "Müzik çalar, ses efekti ekler ve ses düzeyini ayarlar (Miyav sesini bitene kadar çal)."],
+                        ["Olaylar", "Sarı", "Kodların ne zaman başlayacağını belirler (Yeşil bayrağa tıklandığında, Boşluk tuşuna basılınca)."],
+                        ["Kontrol", "Turuncu", "Bekleme, döngü ve karar yapıları içerir (1 saniye bekle, Sürekli tekrarla, Eğer ... ise)."],
+                        ["Algılama", "Açık Mavi", "Kuklanın fareye, kenara veya bir renge değip değmediğini kontrol eder (Rengine değiyor mu?)."]
+                    ]
+                },
+                concepts: [
+                    { term: "Kukla (Sprite)", desc: "Sahne üzerinde hareket eden, konuşan ve ayrı ayrı kod blokları yazılabilen karakterlerdir." },
+                    { term: "Döngü (Loop)", desc: "Belirli kod bloklarının istenen sayıda veya koşul sağlanana kadar tekrar edilmesini sağlar." },
+                    { term: "İkizini Yarat", desc: "Bir kuklanın oyun sırasında kendisinden birden fazla kopya (örneğin uzay gemisinden çıkan lazerler) üretmesidir." },
+                    { term: "Haber Sal (Broadcast)", desc: "Bir kuklanın diğer kuklalara veya dekora gizli bir mesaj göndererek onları harekete geçirmesidir." }
+                ],
+                realLifeExample: {
+                    title: "Kodlama Mantığı: Elma Toplama Oyunu Nasıl Kodlanır?",
+                    text: "Sepet kuklamızı sağ ve sol ok tuşlarıyla hareket ettiririz. Yukarıdan rastgele konumlarda düşen elma kuklasına ise şu kodu yazarız: <strong>'Sürekli tekrarla -> Y konumunu -5 değiştir -> Eğer (Sepet kuklasına değiyor mu?) ise Puan değişkenini 1 artır ve yukarıya geri dön.'</strong> İşte kendi oyunumuzu yapmak bu kadar eğlenceli!"
+                },
+                tipBox: {
+                    title: "Bilişim İpucu: Kuklanın Ters Dönmesini Nasıl Engelleriz?",
+                    text: "Kuklanız 'Kenara geldiyse sektir' bloğunu kullandığında baş aşağı dönüyorsa, Hareket kategorisindeki <strong>'Dönüş stilini sol-sağ yap'</strong> bloğunu kodunuzun en başına eklemeyi unutmayın!"
+                },
+                svgIllustration: `
+                    <svg viewBox="0 0 800 365" class="w-full h-auto rounded-2xl bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-2">
+                        <!-- Sol: Scratch Kod Blokları Görseli -->
+                        <text x="210" y="32" text-anchor="middle" fill="#6b21a8" font-weight="800" font-size="14.5">SCRATCH ÖRNEK KOD DİZİLİMİ</text>
+                        
+                        <!-- Olaylar Bloğu (Sarı) -->
+                        <path d="M 55 62 Q 105 38 160 62 L 350 62 L 350 102 L 110 102 L 100 110 L 80 110 L 70 102 L 55 102 Z" fill="#eab308"/>
+                        <text x="72" y="87" fill="#ffffff" font-weight="800" font-size="13.5">🚩 Yeşil bayrağa tıklandığında</text>
+
+                        <!-- Kontrol Bloğu: Sürekli Tekrarla (Turuncu) -->
+                        <path d="M 55 104 L 70 104 L 80 112 L 100 112 L 110 104 L 350 104 L 350 139 L 125 139 L 115 147 L 95 147 L 85 139 L 80 139 L 80 285 L 350 285 L 350 318 L 55 318 Z" fill="#f97316"/>
+                        <text x="72" y="127" fill="#ffffff" font-weight="800" font-size="13.5">🔄 Sürekli tekrarla</text>
+
+                        <!-- Hareket Bloğu (Mavi) -->
+                        <rect x="83" y="143" width="248" height="33" rx="6" fill="#3b82f6"/>
+                        <text x="96" y="164" fill="#ffffff" font-weight="700" font-size="12.5">10 adım git</text>
+
+                        <!-- Görünüm Bloğu (Mor) -->
+                        <rect x="83" y="179" width="248" height="33" rx="6" fill="#9333ea"/>
+                        <text x="96" y="200" fill="#ffffff" font-weight="700" font-size="12.5">Sonraki kostüm</text>
+
+                        <!-- Kontrol Bekleme Bloğu (Turuncu) -->
+                        <rect x="83" y="215" width="248" height="33" rx="6" fill="#ea580c"/>
+                        <text x="96" y="236" fill="#ffffff" font-weight="700" font-size="12.5">0.2 saniye bekle</text>
+
+                        <!-- Hareket Bloğu 2 (Mavi) -->
+                        <rect x="83" y="251" width="248" height="32" rx="6" fill="#3b82f6"/>
+                        <text x="96" y="272" fill="#ffffff" font-weight="700" font-size="12.5">Kenara geldiyse sektir</text>
+
+                        <!-- Sağ: Sahne ve Koordinat Sistemi -->
+                        <rect x="405" y="45" width="360" height="275" rx="18" fill="#ffffff" stroke="#d8b4fe" stroke-width="2.5"/>
+                        <text x="585" y="75" text-anchor="middle" fill="#6b21a8" font-weight="800" font-size="14">SAHNE VE KOORDİNAT SİSTEMİ</text>
+
+                        <!-- X ve Y Eksenleri -->
+                        <line x1="585" y1="95" x2="585" y2="295" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                        <line x1="430" y1="195" x2="740" y2="195" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                        
+                        <text x="585" y="106" text-anchor="middle" fill="#4f46e5" font-weight="700" font-size="11">+Y: 180 (Yukarı)</text>
+                        <text x="585" y="290" text-anchor="middle" fill="#4f46e5" font-weight="700" font-size="11">-Y: -180 (Aşağı)</text>
+                        <text x="468" y="187" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="11">-X: -240 (Sol)</text>
+                        <text x="702" y="187" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="11">+X: 240 (Sağ)</text>
+
+                        <!-- Merkez Kukla -->
+                        <circle cx="585" cy="195" r="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="585" y="203" text-anchor="middle" font-size="24">🐱</text>
+                        <rect x="538" y="224" width="94" height="20" rx="6" fill="#f1f5f9"/>
+                        <text x="585" y="238" text-anchor="middle" fill="#334155" font-weight="700" font-size="11">Merkez (0, 0)</text>
+                    </svg>
+                `
+            }
+        ];
+
+        // Uygulama Durumu (State)
+        let currentTopicIndex = 0;
+
+        // Renk temaları yardımcı haritası
+        const colorStyles = {
+            blue: {
+                badge: "bg-blue-100 text-blue-700 border-blue-200",
+                cardBorder: "border-blue-200",
+                iconBg: "bg-blue-600",
+                tableHeader: "bg-blue-600 text-white",
+                exampleBg: "bg-blue-50 border-blue-200 text-blue-950"
+            },
+            indigo: {
+                badge: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                cardBorder: "border-indigo-200",
+                iconBg: "bg-indigo-600",
+                tableHeader: "bg-indigo-600 text-white",
+                exampleBg: "bg-indigo-50 border-indigo-200 text-indigo-950"
+            },
+            emerald: {
+                badge: "bg-emerald-100 text-emerald-700 border-emerald-200",
+                cardBorder: "border-emerald-200",
+                iconBg: "bg-emerald-600",
+                tableHeader: "bg-emerald-600 text-white",
+                exampleBg: "bg-emerald-50 border-emerald-200 text-emerald-950"
+            },
+            amber: {
+                badge: "bg-amber-100 text-amber-800 border-amber-200",
+                cardBorder: "border-amber-200",
+                iconBg: "bg-amber-500",
+                tableHeader: "bg-amber-600 text-white",
+                exampleBg: "bg-amber-50 border-amber-200 text-amber-950"
+            },
+            purple: {
+                badge: "bg-purple-100 text-purple-700 border-purple-200",
+                cardBorder: "border-purple-200",
+                iconBg: "bg-purple-600",
+                tableHeader: "bg-purple-600 text-white",
+                exampleBg: "bg-purple-50 border-purple-200 text-purple-950"
+            }
+        };
+
+        // Sayfa Yüklendiğinde Başlat
+        document.addEventListener("DOMContentLoaded", () => {
+            renderNavButtons();
+            renderTopic(0);
+        });
+
+        // Üst Konu Seçme Butonlarını Oluştur
+        function renderNavButtons() {
+            const navContainer = document.getElementById("topic-nav");
+            navContainer.innerHTML = topicsData.map((topic, index) => {
+                const isActive = index === currentTopicIndex;
+                return `
+                    <button 
+                        onclick="selectTopic(${index})"
+                        id="nav-btn-${index}"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 ${
+                            isActive 
+                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200 scale-[1.02]' 
+                            : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600'
+                        }">
+                        <i class="fa-solid ${topic.icon}"></i>
+                        <span>${topic.shortTitle}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        // Konu Seçme İşlemi
+        function selectTopic(index) {
+            if (index < 0 || index >= topicsData.length) return;
+            currentTopicIndex = index;
+            renderNavButtons();
+            renderTopic(index);
+            
+            // Aktif butonu yatay kaydırmada görünür yap
+            const activeBtn = document.getElementById(`nav-btn-${index}`);
+            if (activeBtn) {
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+            // Sayfanın üstüne yumuşak kaydır
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Önceki / Sonraki Konu Butonları
+        function changeTopic(step) {
+            selectTopic(currentTopicIndex + step);
+        }
+
+        // Seçilen Konunun İçeriğini Ekrana Bas
+        function renderTopic(index) {
+            const topic = topicsData[index];
+            const theme = colorStyles[topic.color];
+            const container = document.getElementById("content-container");
+
+            // İlerleme çubuğunu güncelle
+            const progressPercent = ((index + 1) / topicsData.length) * 100;
+            document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+            document.getElementById("progress-text").textContent = `${index + 1} / ${topicsData.length} Konu`;
+            document.getElementById("footer-topic-indicator").textContent = `Konu ${index + 1} / ${topicsData.length}`;
+
+            // Alt navigasyon butonlarının aktiflik durumu
+            document.getElementById("prev-btn").disabled = index === 0;
+            document.getElementById("next-btn").disabled = index === topicsData.length - 1;
+
+            // İçerik HTML'ini oluştur
+            container.innerHTML = `
+                <!-- Konu Başlık Kartı -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border ${theme.badge} mb-4">
+                        <i class="fa-solid ${topic.icon}"></i>
+                        <span>${topic.badge}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">
+                        ${topic.fullTitle}
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        ${topic.summary}
+                    </p>
+                </div>
+
+                <!-- Görsel Diyagram Alanı -->
+                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 mb-6">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-image text-indigo-500"></i>
+                            Konu Şeması ve Görsel Anlatım
+                        </h3>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Eğitici İnfografik</span>
+                    </div>
+                    <div class="w-full overflow-hidden rounded-2xl">
+                        ${topic.svgIllustration}
+                    </div>
+                </div>
+
+                <!-- Detaylı Ders Anlatım Bölümleri (4 Kapsamlı Alt Başlık) -->
+                <div class="mb-6">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2 px-1">
+                        <i class="fa-solid fa-book-open text-indigo-600"></i>
+                        Detaylı Konu Anlatımı ve Ders Notları
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${topic.sections.map((sec, idx) => `
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 hover:border-indigo-200 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="w-7 h-7 rounded-xl ${theme.iconBg} text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                                            ${idx + 1}
+                                        </span>
+                                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                            ${sec.title}
+                                        </h4>
+                                    </div>
+                                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                        ${sec.content}
+                                    </p>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+
+                <!-- Karşılaştırma ve Özet Tablosu -->
+                ${topic.comparisonTable ? `
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 mb-6 overflow-hidden">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-indigo-600"></i>
+                            ${topic.comparisonTable.title}
+                        </h3>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="${theme.tableHeader}">
+                                        ${topic.comparisonTable.headers.map(h => `
+                                            <th class="py-3.5 px-4 text-xs sm:text-sm font-extrabold uppercase tracking-wider">${h}</th>
+                                        `).join("")}
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                    ${topic.comparisonTable.rows.map((row, rIdx) => `
+                                        <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} hover:bg-indigo-50/40 transition-colors">
+                                            ${row.map((cell, cIdx) => `
+                                                <td class="py-3.5 px-4 ${cIdx === 0 ? 'font-bold text-slate-900' : 'text-slate-600'} leading-relaxed">
+                                                    ${cell}
+                                                </td>
+                                            `).join("")}
+                                        </tr>
+                                    `).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Önemli Kavram Kartları -->
+                <div class="mb-6">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2 px-1">
+                        <i class="fa-solid fa-bookmark text-indigo-500"></i>
+                        Ünite Kavramlar Sözlüğü
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${topic.concepts.map(c => `
+                            <div class="bg-white rounded-2xl p-5 shadow-sm border ${theme.cardBorder} hover:shadow-md transition-shadow">
+                                <div class="font-extrabold text-indigo-950 text-base mb-2 border-b border-slate-100 pb-2">
+                                    ${c.term}
+                                </div>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                    ${c.desc}
+                                </p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+
+                <!-- Günlük Hayattan Örnek ve Bilişim İpucu Kutuları -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+                    <!-- Günlük Hayattan Örnek Kutusu -->
+                    <div class="rounded-3xl p-6 border-2 ${theme.exampleBg} flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                            🌍
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-base sm:text-lg mb-1.5">${topic.realLifeExample.title}</h4>
+                            <p class="text-sm sm:text-base opacity-90 leading-relaxed">${topic.realLifeExample.text}</p>
+                        </div>
+                    </div>
+
+                    <!-- Bilişim İpucu (Bilgi Kutusu) -->
+                    ${topic.tipBox ? `
+                        <div class="rounded-3xl p-6 border-2 border-amber-200 bg-amber-50/90 text-amber-950 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                                💡
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-base sm:text-lg mb-1.5 text-amber-900">${topic.tipBox.title}</h4>
+                                <p class="text-sm sm:text-base text-amber-900/90 leading-relaxed">${topic.tipBox.text}</p>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Animasyonu yeniden tetikle
+            container.classList.remove("animate-fade-in");
+            void container.offsetWidth;
+            container.classList.add("animate-fade-in");
+        }
+    </script>
+</body>
+</html>
